@@ -16,6 +16,7 @@
 - `arweave`
 - `adnl`
 - `ton-storage` (`tonstorage://<BagID>`)
+- `btmh` (`magnet:?xt=urn:btmh:<multihash>`, BitTorrent v2 info-hash)
 
 ## 📥 Install
 

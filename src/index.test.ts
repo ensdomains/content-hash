@@ -42,6 +42,10 @@ const tonStorageLeadingZero =
   "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff";
 const tonStorageLeadingZero_contentHash =
   "90b2de0500112233445566778899aabbccddeeff00112233445566778899aabbccddeeff";
+const btmh =
+  "1220ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+const btmh_contentHash =
+  "90b2e2051220ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
 describe("content-hash (legacy tests)", () => {
   describe("decode", () => {
     test("ipfs", () => {
@@ -137,6 +141,19 @@ describe("content-hash", () => {
         "TON Storage BagID must be 32 bytes, got 4"
       );
     });
+    test("btmh", () => {
+      expect(decode(btmh_contentHash)).toEqual(btmh);
+    });
+    test("btmh - error on wrong payload length", () => {
+      expect(() => decode("90b2e2051220deadbeef")).throws(
+        "BitTorrent v2 info-hash must be a SHA2-256 multihash"
+      );
+    });
+    test("btmh - error on other hash function", () => {
+      expect(() =>
+        decode(`90b2e2051114${"ab".repeat(20)}`)
+      ).throws("BitTorrent v2 info-hash must be a SHA2-256 multihash");
+    });
   });
   describe("encode", () => {
     test("swarm", () => {
@@ -217,6 +234,22 @@ describe("content-hash", () => {
         "TON Storage BagID must be hexadecimal"
       );
     });
+    test("btmh", () => {
+      expect(encode("btmh", btmh)).toEqual(btmh_contentHash);
+    });
+    test("btmh - normalizes uppercase", () => {
+      expect(encode("btmh", btmh.toUpperCase())).toEqual(btmh_contentHash);
+    });
+    test("btmh - error on bare info-hash without multihash prefix", () => {
+      expect(() => encode("btmh", btmh.slice(4))).throws(
+        "BitTorrent v2 info-hash must be a SHA2-256 multihash"
+      );
+    });
+    test("btmh - error on non-hexadecimal input", () => {
+      expect(() => encode("btmh", `1220${"g".repeat(64)}`)).throws(
+        "BitTorrent v2 info-hash must be a SHA2-256 multihash"
+      );
+    });
   });
   describe("getCodec", () => {
     test("swarm", () => {
@@ -245,6 +278,9 @@ describe("content-hash", () => {
     });
     test("ton-storage", () => {
       expect(getCodec(tonStorage_contentHash)).toEqual("ton-storage");
+    });
+    test("btmh", () => {
+      expect(getCodec(btmh_contentHash)).toEqual("btmh");
     });
     test("distinguishes ADNL and TON Storage with the same payload", () => {
       expect(getCodec(encode("adnl", tonStorage))).toEqual("adnl");
