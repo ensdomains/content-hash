@@ -8,6 +8,7 @@ export const codeToName = {
   0xb29910: "arweave",
   0xb69910: "adnl",
   0xb79910: "ton-storage",
+  0xb89910: "btmh",
 } as const;
 
 export const nameToCode = {
@@ -20,6 +21,7 @@ export const nameToCode = {
   arweave: 0xb29910,
   adnl: 0xb69910,
   "ton-storage": 0xb79910,
+  btmh: 0xb89910,
 } as const;
 
 export type CodecId = keyof typeof codeToName;
