@@ -133,6 +133,15 @@ const encodes = {
     }
     return hexStringToBytes(normalized);
   },
+  btmh: (value: string): Bytes => {
+    const normalized = value.startsWith("0x") ? value.slice(2) : value;
+    if (!/^1220[0-9a-fA-F]{64}$/.test(normalized)) {
+      throw new Error(
+        "BitTorrent v2 info-hash must be a SHA2-256 multihash: 1220 followed by 64 hexadecimal characters"
+      );
+    }
+    return hexStringToBytes(normalized);
+  },
 };
 
 /**
@@ -217,6 +226,17 @@ export const profiles = {
       if (value.length !== 32) {
         throw new Error(
           `TON Storage BagID must be 32 bytes, got ${value.length}`
+        );
+      }
+      return bytesToHexString(value);
+    },
+  },
+  btmh: {
+    encode: encodes.btmh,
+    decode: (value: Bytes): string => {
+      if (value.length !== 34 || value[0] !== 0x12 || value[1] !== 0x20) {
+        throw new Error(
+          "BitTorrent v2 info-hash must be a SHA2-256 multihash: 0x12 0x20 followed by 32 bytes"
         );
       }
       return bytesToHexString(value);
