@@ -45,7 +45,7 @@ const tonStorageLeadingZero_contentHash =
 const btmh =
   "1220ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
 const btmh_contentHash =
-  "90b2e2051220ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+  "90b2e6051220ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
 describe("content-hash (legacy tests)", () => {
   describe("decode", () => {
     test("ipfs", () => {
@@ -145,13 +145,13 @@ describe("content-hash", () => {
       expect(decode(btmh_contentHash)).toEqual(btmh);
     });
     test("btmh - error on wrong payload length", () => {
-      expect(() => decode("90b2e2051220deadbeef")).throws(
+      expect(() => decode("90b2e6051220deadbeef")).throws(
         "BitTorrent v2 info-hash must be a SHA2-256 multihash"
       );
     });
     test("btmh - error on other hash function", () => {
       expect(() =>
-        decode(`90b2e2051114${"ab".repeat(20)}`)
+        decode(`90b2e6051114${"ab".repeat(20)}`)
       ).throws("BitTorrent v2 info-hash must be a SHA2-256 multihash");
     });
   });
