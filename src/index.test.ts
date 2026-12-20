@@ -290,3 +290,11 @@ describe("content-hash", () => {
     });
   });
 });
+
+describe("hexStringToBytes validation", () => {
+  test("rejects non-hex characters instead of silently coercing to zero bytes", () => {
+    expect(() => decode("0xzzzz")).toThrow("Invalid hex string");
+    expect(() => decode("0x1g")).toThrow("Invalid hex string");
+    expect(() => getCodec("0xzzzz")).toThrow("Invalid hex string");
+  });
+});
