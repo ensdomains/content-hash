@@ -17,11 +17,11 @@ type Bytes = Uint8Array;
  */
 export const hexStringToBytes = (hex: string): Bytes => {
   let value: string = hex;
-  if (value.startsWith("0x")) {
+  if (value.startsWith("0x") || value.startsWith("0X")) {
     value = value.slice(2);
   }
 
-  if (value.length % 2 !== 0) {
+  if (value.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(value)) {
     throw new Error("Invalid hex string");
   }
 
